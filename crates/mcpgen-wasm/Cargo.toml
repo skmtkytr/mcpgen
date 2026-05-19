@@ -1,0 +1,25 @@
+[package]
+name = "mcpgen-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "WASM bindings for mcpgen"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+mcpgen-core = { workspace = true }
+mcpgen-gen = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+wasm-bindgen = "0.2"
+serde-wasm-bindgen = "0.6"
+console_error_panic_hook = { version = "0.1", optional = true }
+
+[features]
+default = ["console-panic"]
+console-panic = ["dep:console_error_panic_hook"]

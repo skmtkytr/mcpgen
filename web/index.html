@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcpgen — MCP server scaffolding</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>mcpgen</h1>
+  <p class="tagline">Describe an MCP server in YAML; download a working Rust project.</p>
+</header>
+
+<main>
+  <section class="pane editor-pane">
+    <div class="pane-head">
+      <h2>Manifest (YAML)</h2>
+      <div class="actions">
+        <button id="sample-btn" class="secondary">Load sample</button>
+        <button id="validate-btn" class="secondary">Validate</button>
+        <button id="generate-btn">Generate Rust →</button>
+      </div>
+    </div>
+    <textarea id="yaml" spellcheck="false"></textarea>
+    <div id="validation" class="status"></div>
+  </section>
+
+  <section class="pane output-pane">
+    <div class="pane-head">
+      <h2>Generated files</h2>
+      <div class="actions">
+        <button id="download-btn" class="secondary" disabled>Download zip</button>
+      </div>
+    </div>
+    <div id="tabs" class="tabs"></div>
+    <pre id="file-content"><code class="placeholder">Click "Generate" to produce files.</code></pre>
+  </section>
+</main>
+
+<footer>
+  <p>
+    <a href="https://github.com/skmtkytr/mcpgen">skmtkytr/mcpgen</a> ·
+    P1: Rust target only · TypeScript / Python / Go coming next ·
+    Server simulator coming after that
+  </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
